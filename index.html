@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediCare | Hospital Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script defer src="js/api.js"></script>
+    <script defer src="js/app.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= LOGIN / SIGNUP ================= -->
+
+    <div id="loginView" class="login-page">
+
+        <section class="login-art">
+
+            <div class="brand">
+                <span class="brand-mark">✚</span>
+                <div>
+                    <strong>MediCare</strong>
+                    <small>Hospital Management System</small>
+                </div>
+            </div>
+
+            <div class="hero-copy">
+                <p class="eyebrow">CARE THAT CONNECTS</p>
+                <h1>Better care.<br>Healthier lives.</h1>
+                <p>
+                    Manage patients, doctors and appointments
+                    from one simple workspace.
+                </p>
+            </div>
+
+            <div class="login-art-footer">
+                Secure · Simple · Connected
+            </div>
+
+        </section>
+
+        <section class="login-form-wrap">
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm" class="login-card">
+
+                <div class="brand mobile-brand">
+                    <span class="brand-mark">✚</span>
+                    <div>
+                        <strong>MediCare</strong>
+                        <small>Hospital Management System</small>
+                    </div>
+                </div>
+
+                <p class="eyebrow">WELCOME BACK</p>
+                <h2>Sign in to your account</h2>
+                <p class="muted">
+                    Use your hospital account credentials.
+                </p>
+
+                <label for="email">Email / Username</label>
+                <input
+                    id="email"
+                    name="email"
+                    autocomplete="username"
+                    placeholder="admin@medicare.com"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button class="btn primary full" type="submit">
+                    Sign in <span>→</span>
+                </button>
+
+                <p id="loginError" class="error-text" role="alert"></p>
+
+                <button
+                    type="button"
+                    id="demoBtn"
+                    class="btn ghost full"
+                >
+                    Open demo dashboard (no backend)
+                </button>
+
+                <p class="form-note">
+                    Don't have an account?
+                    <a href="#" id="showSignup">Create Account</a>
+                </p>
+
+            </form>
+
+            <!-- CREATE ACCOUNT FORM -->
+
+            <form id="signupForm" class="login-card hidden">
+
+                <div class="brand mobile-brand">
+                    <span class="brand-mark">✚</span>
+                    <div>
+                        <strong>MediCare</strong>
+                        <small>Hospital Management System</small>
+                    </div>
+                </div>
+
+                <p class="eyebrow">NEW PATIENT</p>
+                <h2>Create your account</h2>
+                <p class="muted">
+                    Register to access MediCare.
+                </p>
+
+                <label for="signupName">Full Name</label>
+                <input
+                    id="signupName"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="signupRole">Select Role</label>
+                <select id="signupRole" name="role" required>
+                    <option value="PATIENT" selected>Patient</option>
+                    <option value="DOCTOR">Doctor</option>
+                </select>
+                <p class="form-note">Admin accounts are created securely by the system administrator.</p>
+
+                <label for="signupEmail">Email Address</label>
+                <input
+                    id="signupEmail"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="signupPassword">Password</label>
+                <input
+                    id="signupPassword"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Create a password"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Enter password again"
+                    required
+                >
+
+                <p id="signupError" class="error-text" role="alert"></p>
+
+                <button class="btn primary full" type="submit">
+                    Create Account
+                </button>
+
+                <p class="form-note">
+                    Already have an account?
+                    <a href="#" id="showLogin">Sign in</a>
+                </p>
+
+            </form>
+
+        </section>
+    </div>
+
+
+    <!-- ================= APPLICATION DASHBOARD ================= -->
+
+    <div id="appView" class="app-shell hidden">
+
+        <!-- SIDEBAR -->
+
+        <aside id="sidebar" class="sidebar">
+
+            <a class="brand sidebar-brand" href="#">
+                <span class="brand-mark">✚</span>
+                <div>
+                    <strong>MediCare</strong>
+                    <small>Hospital Management</small>
+                </div>
+            </a>
+
+            <div class="side-label">WORKSPACE</div>
+
+            <nav id="mainNav">
+
+                <button class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="nav-link" data-page="patients">
+                    <span>♙</span> Patients
+                </button>
+
+                <button class="nav-link" data-page="doctors">
+                    <span>⚕</span> Doctors
+                </button>
+
+                <button class="nav-link" data-page="appointments">
+                    <span>▣</span> Appointments
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="connection-dot"></div>
+
+                <span id="connectionLabel">
+                    API connection not checked
+                </span>
+
+                <button id="logoutBtn" class="nav-link logout">
+                    <span>↪</span> Sign out
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <button
+                    id="menuBtn"
+                    class="menu-btn"
+                    aria-label="Toggle navigation"
+                >
+                    ☰
+                </button>
+
+                <div class="breadcrumbs">
+                    <span>Workspace</span>
+                    <b>/</b>
+                    <strong id="pageCrumb">Dashboard</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="status-pill">
+                        <i></i> Hospital workspace
+                    </span>
+
+                    <div class="avatar">A</div>
+
+                    <div class="user-label">
+                        <strong id="userName">Administrator</strong>
+                        <small id="userRole">System admin</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <div class="page-content">
+
+                <!-- DASHBOARD PAGE -->
+
+                <section id="dashboardPage" class="page active">
+
+                    <div class="page-heading">
+
+                        <div>
+                            <p class="eyebrow">OVERVIEW</p>
+                            <h1>Good to see you 👋</h1>
+                            <p class="muted">
+                                Here's what's happening at your hospital today.
+                            </p>
+                        </div>
+
+                        <button class="btn primary" data-go="appointments">
+                            ＋ New appointment
+                        </button>
+
+                    </div>
+
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Total patients</span>
+                                <span class="stat-icon blue">♙</span>
+                            </div>
+                            <strong id="totalPatients">—</strong>
+                            <small>Registered patient records</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Doctors</span>
+                                <span class="stat-icon teal">⚕</span>
+                            </div>
+                            <strong id="totalDoctors">—</strong>
+                            <small>Available doctor records</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Appointments</span>
+                                <span class="stat-icon purple">▣</span>
+                            </div>
+                            <strong id="totalAppointments">—</strong>
+                            <small>Appointments loaded from API</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Pending</span>
+                                <span class="stat-icon amber">◷</span>
+                            </div>
+                            <strong id="pendingAppointments">—</strong>
+                            <small>Awaiting confirmation</small>
+                        </article>
+
+                    </div>
+
+
+                    <div class="content-grid">
+
+                        <article class="panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Recent appointments</h3>
+                                    <p class="muted">
+                                        Latest records from your system
+                                    </p>
+                                </div>
+
+                                <button class="text-btn" data-go="appointments">
+                                    View all →
+                                </button>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Patient</th>
+                                            <th>Doctor</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="recentAppointments">
+                                        <tr>
+                                            <td colspan="4" class="empty-cell">
+                                                Loading appointments…
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </article>
+
+
+                        <article class="panel quick-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Quick actions</h3>
+                                    <p class="muted">Common tasks</p>
+                                </div>
+                            </div>
+
+                            <button class="quick-action" data-go="patients">
+                                <span class="quick-icon blue">♙</span>
+                                <span>
+                                    <strong>Manage patients</strong>
+                                    <small>View and register patients</small>
+                                </span>
+                                <b>→</b>
+                            </button>
+
+                            <button class="quick-action" data-go="doctors">
+                                <span class="quick-icon teal">⚕</span>
+                                <span>
+                                    <strong>Manage doctors</strong>
+                                    <small>Browse medical staff</small>
+                                </span>
+                                <b>→</b>
+                            </button>
+
+                            <button class="quick-action" data-go="appointments">
+                                <span class="quick-icon purple">▣</span>
+                                <span>
+                                    <strong>Appointments</strong>
+                                    <small>Review scheduled visits</small>
+                                </span>
+                                <b>→</b>
+                            </button>
+
+                        </article>
+
+                    </div>
+
+                    <div id="dashboardNotice" class="notice">
+                        Tip: Configure the API base URL and endpoint mappings
+                        in <code>js/api.js</code> to connect your backend.
+                    </div>
+
+                </section>
+
+
+                <!-- PATIENTS PAGE -->
+
+                <section id="patientsPage" class="page">
+
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">PATIENT DIRECTORY</p>
+                            <h1>Patients</h1>
+                            <p class="muted">
+                                View and manage registered patient records.
+                            </p>
+                        </div>
+
+                        <button id="addPatientBtn" class="btn primary">
+                            ＋ Add patient
+                        </button>
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="toolbar">
+                            <input
+                                id="patientSearch"
+                                class="search-input"
+                                placeholder="Search patients by name, email or phone…"
+                            >
+
+                            <button id="refreshPatients" class="btn ghost">
+                                ↻ Refresh
+                            </button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Gender</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="patientsTable">
+                                    <tr>
+                                        <td colspan="5" class="empty-cell">
+                                            Loading patients…
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- DOCTORS PAGE -->
+
+                <section id="doctorsPage" class="page">
+
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">MEDICAL TEAM</p>
+                            <h1>Doctors</h1>
+                            <p class="muted">
+                                Browse doctors and their specializations.
+                            </p>
+                        </div>
+
+                        <button id="addDoctorBtn" class="btn primary">
+                            ＋ Add doctor
+                        </button>
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="toolbar">
+                            <input
+                                id="doctorSearch"
+                                class="search-input"
+                                placeholder="Search doctors by name or specialization…"
+                            >
+
+                            <button id="refreshDoctors" class="btn ghost">
+                                ↻ Refresh
+                            </button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Doctor</th>
+                                        <th>Specialization</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="doctorsTable">
+                                    <tr>
+                                        <td colspan="5" class="empty-cell">
+                                            Loading doctors…
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- APPOINTMENTS PAGE -->
+
+                <section id="appointmentsPage" class="page">
+
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">SCHEDULING</p>
+                            <h1>Appointments</h1>
+                            <p class="muted">
+                                Review appointments and create new bookings.
+                            </p>
+                        </div>
+
+                        <button id="addAppointmentBtn" class="btn primary">
+                            ＋ Book appointment
+                        </button>
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="toolbar">
+                            <input
+                                id="appointmentSearch"
+                                class="search-input"
+                                placeholder="Search by patient, doctor or status…"
+                            >
+
+                            <button id="refreshAppointments" class="btn ghost">
+                                ↻ Refresh
+                            </button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Date &amp; time</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="appointmentsTable">
+                                    <tr>
+                                        <td colspan="6" class="empty-cell">
+                                            Loading appointments…
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </article>
+
+                </section>
+
+            </div>
+
+
+            <footer class="footer">
+                © <span id="year"></span> MediCare Hospital Management
+                <span>Care · Compassion · Connection</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= ADD / EDIT RECORD DIALOG ================= -->
+
+    <dialog id="recordDialog" class="record-dialog">
+
+        <form id="recordForm" method="dialog">
+
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow" id="dialogEyebrow">NEW RECORD</p>
+                    <h2 id="dialogTitle">Add patient</h2>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeDialog"
+                    class="close-btn"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div id="dialogFields" class="form-grid"></div>
+
+            <p id="dialogError" class="error-text"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancelDialog" class="btn ghost">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Save record
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+
+</body>
+</html>
