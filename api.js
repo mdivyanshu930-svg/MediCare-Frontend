@@ -1,7 +1,7 @@
 /* MediCare API client — Spring Boot backend */
 "use strict";
 
-const API_BASE_URL = "https://your-backend-url.onrender.com";
+const API_BASE_URL = "https://hospitalmanagementsystem-nuz5.onrender.com";
 
 const ENDPOINTS = Object.freeze({
     login: "/api/auth/login",
